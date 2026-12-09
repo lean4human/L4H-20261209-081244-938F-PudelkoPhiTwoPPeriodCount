@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest prime admitted is p=3 and the smallest modulus is m=1. The domain includes both even and odd moduli.",
+      "clause": "parameters",
+      "conclusion": "After introducing these hypotheses the target asserts the counting identity for each admissible pair of parameters.",
+      "definitions": "The natural m is the residue modulus through ZMod m, and p controls the characteristic polynomial of degree p−1.",
+      "dependencies": "The target uses Mathlib's natural primality, parity, order and residue-ring definitions with the stated natural parameters.",
+      "hypotheses": "Nat.Prime and Odd are explicit conditions on p, and 0 < m is precisely the paper's positive-modulus condition.",
+      "nonvacuity": "For example p=3 with each of m=1, 2, 3, 5 and 6 satisfies the quantified antecedent.",
+      "quantifiers": "The proposition quantifies over every natural p and m satisfying the three displayed hypotheses, with no relation required between p and m.",
+      "scope_and_credit": "Pudelko states odd primality and arbitrary positive modulus across pages 3 and 4 in Conjecture 2 of arXiv:2510.24882v5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=3 the window equation gives aₙ₊₂=aₙ₊₁−aₙ. In characteristic two the signs become equal, as they do in the residue recurrence.",
+      "clause": "recurrence",
+      "conclusion": "The window equation is exactly the monic recurrence from the polynomial Φ₂ₚ under the characteristic-polynomial convention in equations (1) and (2).",
+      "definitions": "Finset.range p provides exactly the coefficient indices 0 through p−1. The integer scalar acts on the additive group of ZMod m.",
+      "dependencies": "Finset summation, integer scalar multiplication and the residue ring realize the signed coefficient sum with exact arithmetic.",
+      "hypotheses": "Odd p gives an even p−1, so the leading coefficient is +1. Under the given domain the constant coefficient is also +1, a unit.",
+      "nonvacuity": "The zero sequence satisfies every window. For p=3 and m=5, the initial pair (1,0) also extends to a nonzero solution.",
+      "quantifiers": "For each candidate sequence a indexed by ℕ, the equality is required at every natural window offset n, beginning with zero.",
+      "scope_and_credit": "The polynomial comes from Pudelko's Conjecture 2 on page 4. The conversion to the window equation uses his §1 equations (1) and (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=1 each coordinate has one possible residue, giving one initial vector and exactly one full solution.",
+      "clause": "initial-vectors",
+      "conclusion": "Recursive extension supplies the inverse to restriction, so counting classes of full solutions uses exactly the complete set of initial vectors.",
+      "definitions": "A Solution is a full sequence paired with the window property. Its initial vector is the restriction to the first p−1 coordinates.",
+      "dependencies": "The independently pinned equivalence initialValues and its coordinate lemma initialValues_apply confirm the restriction and inverse for the same window equation.",
+      "hypotheses": "The leading coefficient is +1 because p is odd. Thus the recurrence determines the next term from the preceding p−1 terms for every positive m.",
+      "nonvacuity": "For p=3 and m=2 all four residue pairs extend uniquely. The all-zero pair and the pair (1,0) give distinct full sequences.",
+      "quantifiers": "The subtype contains every full solution, and restriction to indices 0 through p−2 gives every initial vector exactly once.",
+      "scope_and_credit": "Pudelko's §1 equations fix the initial-vector length. The order and ambient power on page 4 resolve the printed last-index aₙ₋₁ as aₚ₋₂.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero sequence has least positive period one. A shift has an inverse given by the complementary shift modulo 2p, and reducible repeated blocks reduce to the least length.",
+      "clause": "period-classes",
+      "conclusion": "An actual shift preserves the least positive period and rotates its block. Equality under a block rotation extends to a full shift by periodicity.",
+      "definitions": "ShiftRelated uses advance by k of the original sequence. PeriodClasses is the quotient by that relation, so one class represents one least block up to rotation.",
+      "dependencies": "The proof uses solution_periodic and periodSetoid_iff_cyclicBlock at the pinned revision to identify this quotient with cyclic least-period blocks.",
+      "hypotheses": "The signed recurrence implies aₙ₊ₚ=−aₙ by adding consecutive alternating window equations. Therefore 2p is a positive period starting at index zero.",
+      "nonvacuity": "At p=3 and m=2 the nonzero initial pairs (0,1), (1,1) and (1,0) produce one cyclic class of least length three.",
+      "quantifiers": "For each pair of full solutions the relation requires a single natural k that gives equality at every index n.",
+      "scope_and_credit": "Pudelko's §1 page 2 reduces [011011] to [011] and identifies its rotations. The TrureTuring cyclic-block theorem makes this equivalence explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=5,m=10 the joint row gives 1004 as printed. For m=1 the omitted fourth case gives exactly one class.",
+      "clause": "equation-five-cases",
+      "conclusion": "In the exclusive p-only, 2-only and joint cases, substitution and division by 2p give the three printed rational rows. In the fourth case the count is (m^(p−1)−1)/(2p)+1.",
+      "definitions": "The factors gcd(p,m) and gcd(2,m) take the values p or 1 and 2 or 1, respectively, as the two divisibilities vary.",
+      "dependencies": "The pinned equation_five verifies the rational expansion. If neither prime divides m, only the identity fixes a nonzero orbit point in the signed rotation action, giving full size 2p on nonzero classes.",
+      "hypotheses": "Primality of p and of 2 determines the two gcd values, and oddness of p makes the divisibilities independent.",
+      "nonvacuity": "At p=3, the moduli 3, 2, 6 and 5 give concrete examples of the p-only, 2-only, joint and neither cases, with counts 3, 2, 8 and 5.",
+      "quantifiers": "Every positive m for a fixed odd prime p is in exactly one of the four classes described by p ∣ m and 2 ∣ m.",
+      "scope_and_credit": "Pudelko prints the overlapping rows and selects the joint row in the worked example. The disjoint reading and the fourth row are stated mathematical interpretation and completion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=1 both sides of the cross-multiplied equality are 2p. The smaller least periods still contribute one class per orbit.",
+      "clause": "total-count-identity",
+      "conclusion": "Multiplying the rational count by the positive 2p gives exactly the displayed natural-number equality. The candidate proves that positive equality.",
+      "definitions": "Nat.card counts the finite quotient of full solutions by actual shifts. Finiteness follows from the bijection with all m^(p−1) initial vectors.",
+      "dependencies": "TrureTuring's conjecture_two applies Burnside's lemma to signed rotations. The solution transports the finite cardinality by the equivalence of quotients that follows from periodSetoid_iff.",
+      "hypotheses": "Since p is an odd prime, 2p is positive. The assumption m>0 ensures the residue ring and the solution type are finite.",
+      "nonvacuity": "An enumeration at p=5,m=10 over all 10,000 initial vectors yields 1004 classes and hence the two equal sides 10040.",
+      "quantifiers": "The equality holds under the same universal quantifiers, for every admissible p,m and the quotient of all corresponding recurrence solutions.",
+      "scope_and_credit": "The total count answers Pudelko's Conjecture 2 as localized at equation (5). The following Remark's length distribution is a separate statement. The positive proof is due to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b4d36a723e289b4fb093686f49d30a093d2c859a0c6a2a0d2683ae06b1f7c13",
+  "repository": "lean4human/L4H-20261209-081244-938F-PudelkoPhiTwoPPeriodCount",
+  "reviewer_operation": "site-review-svnfk_Pm-fcyHgwbVMu5aU-gHKApx2nGIIz7smRfP7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the parameter domain, recurrence, free initial coordinates, equivalence on actual periods, interpretation of the printed cases, and resulting exact total. Section 1 equations (1)–(2) and the block example fix the semantics of the objects counted. The worked example in §2 singles out the joint row of equation (5), and the declared positive-modulus domain also contains the fourth case expressed in the uniform identity. The separate length distribution in the Remark has its own statement and coordinates.",
+  "source_digest": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be an odd prime and $m$ any positive integer.",
+      "id": "parameters",
+      "lean_fragment": "∀ p m : ℕ, p.Prime → Odd p → 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{i=0}^{p-1}(-1)^i a_{n+i}=0\\qquad(n\\ge 0).$$",
+      "id": "recurrence",
+      "lean_fragment": "∀ n, (∑ i ∈ Finset.range p, ((-1 : ℤ) ^ i) • a (n + i)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose $(a_0,\\ldots,a_{p-2})\\in(\\mathbb{Z}/m\\mathbb{Z})^{p-1}$ freely.",
+      "id": "initial-vectors",
+      "lean_fragment": "{a : ℕ → ZMod m // PudelkoPhiTwoPCount.IsSolution p a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each initial vector determines one sequence, periodic from index zero. A sequence contributes the block of its first $L$ terms, where $L$ is its least positive period. Blocks of the same length represent one distinct period exactly when they are cyclic rotations of each other.",
+      "id": "period-classes",
+      "lean_fragment": "∃ k : ℕ, ∀ n : ℕ, a.val (n + k) = b.val n\n\n/-- Each class represents one distinct least period block up to cyclic shift. -/\nabbrev PudelkoPhiTwoPCount.PeriodClasses (p m : ℕ) :=\n  Quot (PudelkoPhiTwoPCount.ShiftRelated p m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The worked example uses the third row of equation (5) when both $p$ and $2$ divide $m$. Accordingly, the first row applies when only $p$ divides $m$, and the second when only $2$ divides $m$. The stated domain also includes moduli divisible by neither. The uniform formula gives $\\frac{m^{p-1}-1}{2p}+1$ in this fourth case, including $m=1$.",
+      "id": "equation-five-cases",
+      "lean_fragment": "2 * p * Nat.card (PudelkoPhiTwoPCount.PeriodClasses p m) =\n      m ^ (p - 1) + (p - 1) * (1 + p.gcd m) + (Nat.gcd 2 m) ^ (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C(p,m)=\\frac{m^{p-1}+(p-1)(1+\\gcd(p,m))+\\gcd(2,m)^{p-1}}{2p}.$$",
+      "id": "total-count-identity",
+      "lean_fragment": "2 * p * Nat.card (PudelkoPhiTwoPCount.PeriodClasses p m) =\n      m ^ (p - 1) + (p - 1) * (1 + p.gcd m) + (Nat.gcd 2 m) ^ (p - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9fd70312cec7d59f9841fe1e9d56dd7016bfdbb4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target models all original solution sequences and quotients them by actual time shifts. The uniform formula includes the modulus divisible by neither 2 nor p and the modulus one.",
+      "credit": "Marc T. Pudelko posed Conjecture 2 in arXiv:2510.24882v5 and supplied the p=5,m=10 example. TrureTuring proved the uniform identity in PudelkoPhiTwoP.conjecture_two at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The recurrence splits all residue initializations into cyclic classes. Its total number of classes makes the separate effects of divisibility by 2 and p explicit.",
+      "statement": "Let $p$ be an odd prime and $m$ any positive integer. Consider the order-$p-1$ recurrence with characteristic polynomial $\\Phi_{2p}(x)=\\sum_{i=0}^{p-1}(-x)^i$ over $\\mathbb{Z}/m\\mathbb{Z}$. Let $C(p,m)$ count its distinct periods over all initial vectors, identifying cyclic shifts of the least positive period blocks. Does the following identity hold for every such $p$ and $m$?\n\n$$C(p,m)=\\frac{m^{p-1}+(p-1)(1+\\gcd(p,m))+\\gcd(2,m)^{p-1}}{2p}.$$",
+      "title": "Pudelko’s Conjecture 2 on the period count for the alternating cyclotomic recurrence"
+    },
+    "zh": {
+      "contribution": "冻结目标直接对原递推的全序列按实际时间平移取商，再计算商的基数。统一公式覆盖 2 和 p 均不整除的情形，其中包含模数 1。",
+      "credit": "Marc T. Pudelko 在预印本 arXiv:2510.24882v5 提出猜想 2，并给出 p=5、m=10 的算例。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 conjecture_two 证明统一计数。",
+      "motivation": "递推把模 m 的全部初值分成若干循环移位类。总数公式明确给出模数能否被 2 和 p 整除所产生的影响。",
+      "statement": "设 $p$ 为奇素数，$m$ 为任意正整数。在 $\\mathbb{Z}/m\\mathbb{Z}$ 上考虑特征多项式为 $\\Phi_{2p}(x)=\\sum_{i=0}^{p-1}(-x)^i$ 的 $p-1$ 阶递推。令 $C(p,m)$ 表示遍历所有初值向量所得的不同周期数，其中最短正周期块的循环移位视为同一周期。对所有这样的 $p$ 和 $m$，是否都有下列等式？\n\n$$C(p,m)=\\frac{m^{p-1}+(p-1)(1+\\gcd(p,m))+\\gcd(2,m)^{p-1}}{2p}.$$",
+      "title": "Pudelko 猜想 2（交错分圆递推的周期计数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-081244-938F-PudelkoPhiTwoPPeriodCount",
+  "review_scope": {
+    "boundary_cases": "At m=1 the unique sequence has least period one. At an odd modulus coprime to p the count is (m^(p−1)−1)/(2p)+1. Joint divisibility uses the third row of equation (5), including p=5,m=10.",
+    "correspondence": {
+      "conclusion": "The number of period classes, multiplied by 2p, equals m^(p−1)+(p−1)(1+gcd(p,m))+gcd(2,m)^(p−1).",
+      "correspondence": "The monic polynomial gives the signed window equation. Adding consecutive window equations yields aₙ₊ₚ=−aₙ, so each sequence repeats after 2p from index zero. Full-sequence shifts therefore coincide with cyclic rotations of blocks of equal least length. Computing the gcds recovers the three printed rows on their disjoint domains and gives the fourth row.",
+      "definitions": "Each freely chosen vector of p−1 residues extends uniquely by the alternating window equation. The count uses the cyclic classes of the least positive period blocks of these sequences.",
+      "hypotheses": "The variables are an odd prime p and any positive modulus m. The origin of the sequence is n=0 and coefficients act in the additive group of ZMod m.",
+      "reviewer": "site-review-svnfk_Pm-fcyHgwbVMu5aU-gHKApx2nGIIz7smRfP7c",
+      "scope": "Equation (5)'s total count is the target. Its printed predicates are read disjointly in light of the joint example. The separate Remark immediately after (5) describes the length distribution for joint divisibility. The positive proof of the total count is credited to TrureTuring.",
+      "source_statement": "Marc T. Pudelko, arXiv:2510.24882v5, §2, Conjecture 2 across pages 3–4, equation (5) and the p=5,m=10 example on page 4. Equations (1)–(2) and the example on page 2 supply the recurrence and period conventions."
+    },
+    "dependencies": "The frozen target uses Mathlib finite sums, natural-number arithmetic, ZMod, Quot and Nat.card. The pinned TrureTuring proof adds the initial-vector and rotation equivalences and the finite-action orbit-count formula.",
+    "domains": "Both p and m range over natural numbers with the stated hypotheses. Each sequence maps ℕ to ZMod m, and the count is the natural cardinality of a quotient of their solution subtype.",
+    "nonvacuity": "For p=3 and m=2 the zero class and the cyclic class of [011] are distinct. The paper's p=5,m=10 example yields 1004 classes from 10,000 possible initial vectors.",
+    "preparer": "site-publication-9fd70312cec7d59f9841fe1e9d56dd7016bfdbb4",
+    "reviewer": "site-review-svnfk_Pm-fcyHgwbVMu5aU-gHKApx2nGIIz7smRfP7c",
+    "source_sha256": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a",
+    "target_digest": "8f6ccf8967696132142da93d094a359d8ef0da309e3dfe5c65c6642ada716009"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marc T. Pudelko"
+    ],
+    "locator": "§2, Conjecture 2 (pp. 3–4), equation (5) and the worked example with p = 5 and m = 10 (p. 4). Recurrence convention in §1, equations (1)–(2), pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Marc T. Pudelko posed Conjecture 2 and gave the example with p = 5 and m = 10. The TrureTuring project proves the uniform identity for every odd prime and positive modulus in PudelkoPhiTwoP.conjecture_two at commit 837f9c718ae0607cf45876459311ba4677717d22. The companion declaration PudelkoPhiTwoP.equation_five gives the rational four-case expansion.",
+    "revision": "9fd70312cec7d59f9841fe1e9d56dd7016bfdbb4",
+    "sha256": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a"
+  },
+  "source_digest": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a",
+  "sources": {
+    "README.md": {
+      "sha256": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen scoped BigOperators\n\n/-- Vanishing of the `Φ₂ₚ` recurrence at every window of the original sequence. -/\ndef PudelkoPhiTwoPCount.IsSolution (p : ℕ) {m : ℕ} (a : ℕ → ZMod m) : Prop :=\n  ∀ n, (∑ i ∈ Finset.range p, ((-1 : ℤ) ^ i) • a (n + i)) = 0\n\n/-- Full recurrence sequences obtained from all choices of the initial terms. -/\nabbrev PudelkoPhiTwoPCount.Solutions (p m : ℕ) :=\n  {a : ℕ → ZMod m // PudelkoPhiTwoPCount.IsSolution p a}\n\n/-- Advancing the original sequence shifts its least period block cyclically. -/\ndef PudelkoPhiTwoPCount.ShiftRelated (p m : ℕ)\n    (a b : PudelkoPhiTwoPCount.Solutions p m) : Prop :=\n  ∃ k : ℕ, ∀ n : ℕ, a.val (n + k) = b.val n\n\n/-- Each class represents one distinct least period block up to cyclic shift. -/\nabbrev PudelkoPhiTwoPCount.PeriodClasses (p m : ℕ) :=\n  Quot (PudelkoPhiTwoPCount.ShiftRelated p m)\n\n/-- Pudelko's Conjecture 2, with the four divisibility cases in one identity. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p m : ℕ, p.Prime → Odd p → 0 < m →\n    2 * p * Nat.card (PudelkoPhiTwoPCount.PeriodClasses p m) =\n      m ^ (p - 1) + (p - 1) * (1 + p.gcd m) + (Nat.gcd 2 m) ^ (p - 1)\n",
+    "state": "preparing",
+    "target_digest": "8f6ccf8967696132142da93d094a359d8ef0da309e3dfe5c65c6642ada716009"
+  },
+  "target_id": "proposition"
+}
