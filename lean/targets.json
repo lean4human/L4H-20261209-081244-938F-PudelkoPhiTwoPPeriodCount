@@ -24,6 +24,30 @@
           "value": "该公式计算遍历所有初值所得的循环等价类个数，并说明 $2$ 与 $p$ 对模数的整除性如何影响计数。这个计数将递推与零和词上的带符号旋转作用联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At m=1 the unique sequence has least period one. At an odd modulus coprime to p the count is (m^(p−1)−1)/(2p)+1. Joint divisibility uses the third row of equation (5), including p=5,m=10.",
+        "correspondence": {
+          "conclusion": "The number of period classes, multiplied by 2p, equals m^(p−1)+(p−1)(1+gcd(p,m))+gcd(2,m)^(p−1).",
+          "correspondence": "The monic polynomial gives the signed window equation. Adding consecutive window equations yields aₙ₊ₚ=−aₙ, so each sequence repeats after 2p from index zero. Full-sequence shifts therefore coincide with cyclic rotations of blocks of equal least length. Computing the gcds recovers the three printed rows on their disjoint domains and gives the fourth row.",
+          "definitions": "Each freely chosen vector of p−1 residues extends uniquely by the alternating window equation. The count uses the cyclic classes of the least positive period blocks of these sequences.",
+          "hypotheses": "The variables are an odd prime p and any positive modulus m. The origin of the sequence is n=0 and coefficients act in the additive group of ZMod m.",
+          "reviewer": "site-review-svnfk_Pm-fcyHgwbVMu5aU-gHKApx2nGIIz7smRfP7c",
+          "scope": "Equation (5)'s total count is the target. Its printed predicates are read disjointly in light of the joint example. The separate Remark immediately after (5) describes the length distribution for joint divisibility. The positive proof of the total count is credited to TrureTuring.",
+          "source_statement": "Marc T. Pudelko, arXiv:2510.24882v5, §2, Conjecture 2 across pages 3–4, equation (5) and the p=5,m=10 example on page 4. Equations (1)–(2) and the example on page 2 supply the recurrence and period conventions."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sums, natural-number arithmetic, ZMod, Quot and Nat.card. The pinned TrureTuring proof adds the initial-vector and rotation equivalences and the finite-action orbit-count formula.",
+        "domains": "Both p and m range over natural numbers with the stated hypotheses. Each sequence maps ℕ to ZMod m, and the count is the natural cardinality of a quotient of their solution subtype.",
+        "evidence": {
+          "audit_sha256": "211a57dd163927849f399857c381e2d0e5c88215fb55404cd2bccc22ef5a8991",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b4d36a723e289b4fb093686f49d30a093d2c859a0c6a2a0d2683ae06b1f7c13"
+        },
+        "nonvacuity": "For p=3 and m=2 the zero class and the cyclic class of [011] are distinct. The paper's p=5,m=10 example yields 1004 classes from 10,000 possible initial vectors.",
+        "preparer": "site-publication-9fd70312cec7d59f9841fe1e9d56dd7016bfdbb4",
+        "reviewer": "site-review-svnfk_Pm-fcyHgwbVMu5aU-gHKApx2nGIIz7smRfP7c",
+        "source_sha256": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a",
+        "target_digest": "8f6ccf8967696132142da93d094a359d8ef0da309e3dfe5c65c6642ada716009"
+      },
       "source": {
         "authors": [
           "Marc T. Pudelko"
@@ -34,7 +58,7 @@
         "revision": "9fd70312cec7d59f9841fe1e9d56dd7016bfdbb4",
         "sha256": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f6ccf8967696132142da93d094a359d8ef0da309e3dfe5c65c6642ada716009"
     }
   }
