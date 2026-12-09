@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-081244-938F-PudelkoPhiTwoPPeriodCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be an odd prime and $m$ any positive integer. Consider the order-$p-1$ recurrence with characteristic polynomial $\\Phi_{2p}(x)=\\sum_{i=0}^{p-1}(-x)^i$ over $\\mathbb{Z}/m\\mathbb{Z}$. Let $C(p,m)$ count its distinct periods over all initial vectors, identifying cyclic shifts of the least positive period blocks. Does the following identity hold for every such $p$ and $m$?\n\n$$C(p,m)=\\frac{m^{p-1}+(p-1)(1+\\gcd(p,m))+\\gcd(2,m)^{p-1}}{2p}.$$",
+          "title": "Pudelko’s Conjecture 2 on the period count for the alternating cyclotomic recurrence",
+          "value": "The formula counts the cyclic classes across all initializations and shows how divisibility of the modulus by $2$ and $p$ enters the count. The count connects the recurrence to the action of signed rotations on zero-sum words."
+        },
+        "zh": {
+          "statement": "设 $p$ 为奇素数，$m$ 为任意正整数。在 $\\mathbb{Z}/m\\mathbb{Z}$ 上考虑特征多项式为 $\\Phi_{2p}(x)=\\sum_{i=0}^{p-1}(-x)^i$ 的 $p-1$ 阶递推。令 $C(p,m)$ 表示遍历所有初值向量所得的不同周期数，其中最短正周期块的循环移位视为同一周期。对所有这样的 $p$ 和 $m$，是否都有下列等式？\n\n$$C(p,m)=\\frac{m^{p-1}+(p-1)(1+\\gcd(p,m))+\\gcd(2,m)^{p-1}}{2p}.$$",
+          "title": "Pudelko 猜想 2（交错分圆递推的周期计数）",
+          "value": "该公式计算遍历所有初值所得的循环等价类个数，并说明 $2$ 与 $p$ 对模数的整除性如何影响计数。这个计数将递推与零和词上的带符号旋转作用联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marc T. Pudelko"
+        ],
+        "locator": "§2, Conjecture 2 (pp. 3–4), equation (5) and the worked example with p = 5 and m = 10 (p. 4). Recurrence convention in §1, equations (1)–(2), pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Marc T. Pudelko posed Conjecture 2 and gave the example with p = 5 and m = 10. The TrureTuring project proves the uniform identity for every odd prime and positive modulus in PudelkoPhiTwoP.conjecture_two at commit 837f9c718ae0607cf45876459311ba4677717d22. The companion declaration PudelkoPhiTwoP.equation_five gives the rational four-case expansion.",
+        "revision": "9fd70312cec7d59f9841fe1e9d56dd7016bfdbb4",
+        "sha256": "5a45fd048af73e14ec25f143da7d8229afe48d8696665f53e6348d5db23f345a"
+      },
+      "state": "preparing",
+      "target_digest": "8f6ccf8967696132142da93d094a359d8ef0da309e3dfe5c65c6642ada716009"
+    }
+  }
 }
